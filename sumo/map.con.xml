@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+  <connection from="tqb_nw_in" to="tqb_se_out" fromLane="0" toLane="0" />
+  <connection from="tqb_nw_in" to="ltn_2_out" fromLane="0" toLane="0" />
+  <connection from="tqb_nw_in" to="ltn_3_out" fromLane="0" toLane="1" />
+  <connection from="tqb_se_in" to="tqb_nw_out" fromLane="0" toLane="0" />
+  <connection from="tqb_se_in" to="ltn_3_out" fromLane="0" toLane="0" />
+  <connection from="tqb_se_in" to="ltn_2_out" fromLane="0" toLane="1" />
+  <connection from="ltn_2_in" to="ltn_2_out" fromLane="0" toLane="0" />
+  <connection from="ltn_2_in" to="ltn_2_out" fromLane="1" toLane="1" />
+  <connection from="ltn_2_in" to="tqb_nw_out" fromLane="0" toLane="0" />
+  <connection from="ltn_3_in" to="ltn_3_out" fromLane="0" toLane="0" />
+  <connection from="ltn_3_in" to="ltn_3_out" fromLane="1" toLane="1" />
+  <connection from="ltn_3_in" to="tqb_se_out" fromLane="0" toLane="0" />
+</connections>

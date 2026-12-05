@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+  <node id="TQB_NW" x="-113.137" y="113.137" type="dead_end" />
+  <node id="TQB_SE" x="113.137" y="-113.137" type="dead_end" />
+  <node id="LTN_NE_2" x="110.592" y="115.683" type="dead_end" />
+  <node id="LTN_SW_2" x="-115.683" y="-110.592" type="dead_end" />
+  <node id="LTN_SW_3" x="-110.592" y="-115.683" type="dead_end" />
+  <node id="LTN_NE_3" x="115.683" y="110.592" type="dead_end" />
+  <node id="J" x="0.0" y="0.0" type="traffic_light" tl="J" shape="2.828,-9.192 9.192,-2.828 -2.828,9.192 -9.192,2.828" keepClear="true" />
+</nodes>

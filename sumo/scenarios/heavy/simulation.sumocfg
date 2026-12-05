@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <input>
+    <net-file value="../../map.net.xml" />
+    <route-files value="traffic.rou.xml" />
+  </input>
+  <time>
+    <begin value="0" />
+    <end value="3600" />
+    <step-length value="0.2" />
+  </time>
+  <processing>
+    <time-to-teleport value="-1" />
+    <waiting-time-memory value="3601" />
+  </processing>
+  <random_number>
+    <seed value="42" />
+  </random_number>
+</configuration>

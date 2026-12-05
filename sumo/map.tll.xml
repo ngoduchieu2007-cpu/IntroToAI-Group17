@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tlLogics>
+  <tlLogic id="J" type="static" programID="fixed_v1" offset="0">
+    <phase duration="25" state="Grrr" name="TQB_NW" />
+    <phase duration="3" state="yrrr" name="yellow_NW" />
+    <phase duration="5" state="rrrr" name="clear_NW" />
+    <phase duration="35" state="rGGr" name="LTN_both" />
+    <phase duration="3" state="ryyr" name="yellow_LTN" />
+    <phase duration="5" state="rrrr" name="clear_LTN" />
+    <phase duration="25" state="rrrG" name="TQB_SE" />
+    <phase duration="3" state="rrry" name="yellow_SE" />
+    <phase duration="5" state="rrrr" name="clear_SE" />
+  </tlLogic>
+  <connection from="tqb_nw_in" to="tqb_se_out" fromLane="0" toLane="0" tl="J" linkIndex="0" />
+  <connection from="tqb_nw_in" to="ltn_2_out" fromLane="0" toLane="0" tl="J" linkIndex="0" />
+  <connection from="tqb_nw_in" to="ltn_3_out" fromLane="0" toLane="1" tl="J" linkIndex="0" />
+  <connection from="tqb_se_in" to="tqb_nw_out" fromLane="0" toLane="0" tl="J" linkIndex="3" />
+  <connection from="tqb_se_in" to="ltn_3_out" fromLane="0" toLane="0" tl="J" linkIndex="3" />
+  <connection from="tqb_se_in" to="ltn_2_out" fromLane="0" toLane="1" tl="J" linkIndex="3" />
+  <connection from="ltn_2_in" to="ltn_2_out" fromLane="0" toLane="0" tl="J" linkIndex="1" />
+  <connection from="ltn_2_in" to="ltn_2_out" fromLane="1" toLane="1" tl="J" linkIndex="1" />
+  <connection from="ltn_2_in" to="tqb_nw_out" fromLane="0" toLane="0" tl="J" linkIndex="1" />
+  <connection from="ltn_3_in" to="ltn_3_out" fromLane="0" toLane="0" tl="J" linkIndex="2" />
+  <connection from="ltn_3_in" to="ltn_3_out" fromLane="1" toLane="1" tl="J" linkIndex="2" />
+  <connection from="ltn_3_in" to="tqb_se_out" fromLane="0" toLane="0" tl="J" linkIndex="2" />
+</tlLogics>

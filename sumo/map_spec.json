@@ -1,0 +1,141 @@
+{
+  "traffic_light_id": "J",
+  "groups": {
+    "0": "tqb_nw_in",
+    "1": "ltn_2_in",
+    "2": "ltn_3_in",
+    "3": "tqb_se_in"
+  },
+  "actions": {
+    "0": {
+      "name": "TQB_NW",
+      "green_phase_index": 0,
+      "yellow_phase_index": 1,
+      "clearance_phase_index": 2
+    },
+    "1": {
+      "name": "LTN_BOTH",
+      "green_phase_index": 3,
+      "yellow_phase_index": 4,
+      "clearance_phase_index": 5
+    },
+    "2": {
+      "name": "TQB_SE",
+      "green_phase_index": 6,
+      "yellow_phase_index": 7,
+      "clearance_phase_index": 8
+    }
+  },
+  "incoming_lanes": [
+    "tqb_nw_in_0",
+    "tqb_se_in_0",
+    "ltn_2_in_0",
+    "ltn_2_in_1",
+    "ltn_3_in_0",
+    "ltn_3_in_1"
+  ],
+  "outgoing_lanes": [
+    "tqb_nw_out_0",
+    "tqb_se_out_0",
+    "ltn_2_out_0",
+    "ltn_2_out_1",
+    "ltn_3_out_0",
+    "ltn_3_out_1"
+  ],
+  "lane_connections": [
+    {
+      "from": "tqb_nw_in",
+      "to": "tqb_se_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 0
+    },
+    {
+      "from": "tqb_nw_in",
+      "to": "ltn_2_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 0
+    },
+    {
+      "from": "tqb_nw_in",
+      "to": "ltn_3_out",
+      "fromLane": 0,
+      "toLane": 1,
+      "linkIndex": 0
+    },
+    {
+      "from": "tqb_se_in",
+      "to": "tqb_nw_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 3
+    },
+    {
+      "from": "tqb_se_in",
+      "to": "ltn_3_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 3
+    },
+    {
+      "from": "tqb_se_in",
+      "to": "ltn_2_out",
+      "fromLane": 0,
+      "toLane": 1,
+      "linkIndex": 3
+    },
+    {
+      "from": "ltn_2_in",
+      "to": "ltn_2_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 1
+    },
+    {
+      "from": "ltn_2_in",
+      "to": "ltn_2_out",
+      "fromLane": 1,
+      "toLane": 1,
+      "linkIndex": 1
+    },
+    {
+      "from": "ltn_2_in",
+      "to": "tqb_nw_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 1
+    },
+    {
+      "from": "ltn_3_in",
+      "to": "ltn_3_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 2
+    },
+    {
+      "from": "ltn_3_in",
+      "to": "ltn_3_out",
+      "fromLane": 1,
+      "toLane": 1,
+      "linkIndex": 2
+    },
+    {
+      "from": "ltn_3_in",
+      "to": "tqb_se_out",
+      "fromLane": 0,
+      "toLane": 0,
+      "linkIndex": 2
+    }
+  ],
+  "assumptions": {
+    "approach_length_m": 160,
+    "tqb_lane_width_m": 3.2,
+    "ltn_lane_width_m": 3.3,
+    "median_width_m": 0.6,
+    "yellow_s": 3,
+    "all_red_s": 5,
+    "branch_roads_included": false,
+    "geometry_surveyed": false
+  }
+}

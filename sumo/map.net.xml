@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-05T21:10:13.892904+07:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="map.nod.xml"/>
+        <edge-files value="map.edg.xml"/>
+        <connection-files value="map.con.xml"/>
+        <tllogic-files value="map.tll.xml"/>
+    </input>
+
+    <output>
+        <output-file value="map.build.net.xml"/>
+        <output.street-names value="true"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="115.68,115.68" convBoundary="0.00,0.00,231.37,231.37" origBoundary="-115.68,-115.68,115.68,115.68" projParameter="!"/>
+
+    <edge id=":J_0" function="internal">
+        <lane id=":J_0_0" index="0" allow="passenger bus truck motorcycle" speed="5.04" length="4.97" width="3.20" shape="115.15,122.58 114.11,121.82 113.04,121.61 111.94,121.94 110.80,122.82"/>
+    </edge>
+    <edge id=":J_1" function="internal">
+        <lane id=":J_1_0" index="0" allow="passenger bus truck motorcycle" speed="13.89" length="8.99" width="3.30" shape="115.15,122.58 108.79,116.22"/>
+        <lane id=":J_1_1" index="1" allow="passenger bus truck motorcycle" speed="13.89" length="8.99" width="3.30" shape="117.49,120.24 111.13,113.88"/>
+    </edge>
+    <edge id=":J_3" function="internal">
+        <lane id=":J_3_0" index="0" allow="passenger bus truck motorcycle" speed="5.03" length="4.97" width="3.30" shape="122.82,110.80 121.94,111.94 121.61,113.04 121.82,114.11 122.58,115.15"/>
+    </edge>
+    <edge id=":J_4" function="internal">
+        <lane id=":J_4_0" index="0" allow="passenger bus truck motorcycle" speed="11.11" length="17.00" width="3.20" shape="122.82,110.80 110.80,122.82"/>
+    </edge>
+    <edge id=":J_5" function="internal">
+        <lane id=":J_5_0" index="0" allow="passenger bus truck motorcycle" speed="7.63" length="12.81" width="3.30" shape="122.82,110.80 120.09,112.79 116.71,114.22 113.46,114.71 111.13,113.88"/>
+    </edge>
+    <edge id=":J_6" function="internal">
+        <lane id=":J_6_0" index="0" allow="passenger bus truck motorcycle" speed="5.04" length="4.95" width="3.20" shape="116.22,108.79 117.25,109.54 118.32,109.75 119.43,109.42 120.56,108.54"/>
+    </edge>
+    <edge id=":J_7" function="internal">
+        <lane id=":J_7_0" index="0" allow="passenger bus truck motorcycle" speed="13.89" length="8.99" width="3.30" shape="116.22,108.79 122.58,115.15"/>
+        <lane id=":J_7_1" index="1" allow="passenger bus truck motorcycle" speed="13.89" length="8.99" width="3.30" shape="113.88,111.13 120.24,117.49"/>
+    </edge>
+    <edge id=":J_9" function="internal">
+        <lane id=":J_9_0" index="0" allow="passenger bus truck motorcycle" speed="5.02" length="4.95" width="3.30" shape="108.54,120.56 109.42,119.43 109.75,118.32 109.54,117.25 108.79,116.22"/>
+    </edge>
+    <edge id=":J_10" function="internal">
+        <lane id=":J_10_0" index="0" allow="passenger bus truck motorcycle" speed="11.11" length="17.00" width="3.20" shape="108.54,120.56 120.56,108.54"/>
+    </edge>
+    <edge id=":J_11" function="internal">
+        <lane id=":J_11_0" index="0" allow="passenger bus truck motorcycle" speed="7.63" length="12.82" width="3.30" shape="108.54,120.56 111.27,118.57 114.65,117.14 117.90,116.66 120.24,117.49"/>
+    </edge>
+
+    <edge id="ltn_2_in" from="LTN_NE_2" to="J" name="Le Thanh Nghi" priority="2" spreadType="center" shape="226.27,231.37 116.32,121.41">
+        <lane id="ltn_2_in_0" index="0" allow="passenger bus truck motorcycle" speed="13.89" length="155.50" width="3.30" shape="225.10,232.54 115.15,122.58"/>
+        <lane id="ltn_2_in_1" index="1" allow="passenger bus truck motorcycle" speed="13.89" length="155.50" width="3.30" shape="227.44,230.20 117.49,120.24"/>
+    </edge>
+    <edge id="ltn_2_out" from="J" to="LTN_SW_2" name="Le Thanh Nghi" priority="2" spreadType="center" shape="109.96,115.05 0.00,5.09">
+        <lane id="ltn_2_out_0" index="0" allow="passenger bus truck motorcycle" speed="13.89" length="155.51" width="3.30" shape="108.79,116.22 -1.17,6.26"/>
+        <lane id="ltn_2_out_1" index="1" allow="passenger bus truck motorcycle" speed="13.89" length="155.51" width="3.30" shape="111.13,113.88 1.17,3.92"/>
+    </edge>
+    <edge id="ltn_3_in" from="LTN_SW_3" to="J" name="Le Thanh Nghi" priority="2" spreadType="center" shape="5.09,0.00 115.05,109.96">
+        <lane id="ltn_3_in_0" index="0" allow="passenger bus truck motorcycle" speed="13.89" length="155.51" width="3.30" shape="6.26,-1.17 116.22,108.79"/>
+        <lane id="ltn_3_in_1" index="1" allow="passenger bus truck motorcycle" speed="13.89" length="155.51" width="3.30" shape="3.92,1.17 113.88,111.13"/>
+    </edge>
+    <edge id="ltn_3_out" from="J" to="LTN_NE_3" name="Le Thanh Nghi" priority="2" spreadType="center" shape="121.41,116.32 231.37,226.27">
+        <lane id="ltn_3_out_0" index="0" allow="passenger bus truck motorcycle" speed="13.89" length="155.50" width="3.30" shape="122.58,115.15 232.54,225.10"/>
+        <lane id="ltn_3_out_1" index="1" allow="passenger bus truck motorcycle" speed="13.89" length="155.50" width="3.30" shape="120.24,117.49 230.20,227.44"/>
+    </edge>
+    <edge id="tqb_nw_in" from="TQB_NW" to="J" name="Ta Quang Buu" priority="1" shape="2.55,228.82 109.67,121.69">
+        <lane id="tqb_nw_in_0" index="0" allow="passenger bus truck motorcycle" speed="11.11" length="151.50" width="3.20" shape="1.42,227.69 108.54,120.56"/>
+    </edge>
+    <edge id="tqb_nw_out" from="J" to="TQB_NW" name="Ta Quang Buu" priority="1" shape="109.67,121.69 2.55,228.82">
+        <lane id="tqb_nw_out_0" index="0" allow="passenger bus truck motorcycle" speed="11.11" length="151.50" width="3.20" shape="110.80,122.82 3.68,229.95"/>
+    </edge>
+    <edge id="tqb_se_in" from="TQB_SE" to="J" name="Ta Quang Buu" priority="1" shape="228.82,2.55 121.69,109.67">
+        <lane id="tqb_se_in_0" index="0" allow="passenger bus truck motorcycle" speed="11.11" length="151.50" width="3.20" shape="229.95,3.68 122.82,110.80"/>
+    </edge>
+    <edge id="tqb_se_out" from="J" to="TQB_SE" name="Ta Quang Buu" priority="1" shape="121.69,109.67 228.82,2.55">
+        <lane id="tqb_se_out_0" index="0" allow="passenger bus truck motorcycle" speed="11.11" length="151.50" width="3.20" shape="120.56,108.54 227.69,1.42"/>
+    </edge>
+
+    <tlLogic id="J" type="static" programID="fixed_v1" offset="0">
+        <phase duration="25" state="Grrr" name="TQB_NW"/>
+        <phase duration="3"  state="yrrr" name="yellow_NW"/>
+        <phase duration="5"  state="rrrr" name="clear_NW"/>
+        <phase duration="35" state="rGGr" name="LTN_both"/>
+        <phase duration="3"  state="ryyr" name="yellow_LTN"/>
+        <phase duration="5"  state="rrrr" name="clear_LTN"/>
+        <phase duration="25" state="rrrG" name="TQB_SE"/>
+        <phase duration="3"  state="rrry" name="yellow_SE"/>
+        <phase duration="5"  state="rrrr" name="clear_SE"/>
+    </tlLogic>
+
+    <junction id="J" type="traffic_light" x="115.68" y="115.68" incLanes="ltn_2_in_0 ltn_2_in_1 tqb_se_in_0 ltn_3_in_0 ltn_3_in_1 tqb_nw_in_0" intLanes=":J_0_0 :J_1_0 :J_1_1 :J_3_0 :J_4_0 :J_5_0 :J_6_0 :J_7_0 :J_7_1 :J_9_0 :J_10_0 :J_11_0" shape="118.51,106.49 124.88,112.85 112.85,124.88 106.49,118.51" customShape="1">
+        <request index="0"  response="000000000000" foes="000000010000" cont="0"/>
+        <request index="1"  response="000000000000" foes="111000110000" cont="0"/>
+        <request index="2"  response="000000000000" foes="111000110000" cont="0"/>
+        <request index="3"  response="000110000000" foes="000110000000" cont="0"/>
+        <request index="4"  response="000110000111" foes="100110000111" cont="0"/>
+        <request index="5"  response="010110000110" foes="010110000110" cont="0"/>
+        <request index="6"  response="000000000000" foes="010000000000" cont="0"/>
+        <request index="7"  response="000000000000" foes="110000111000" cont="0"/>
+        <request index="8"  response="000000000000" foes="110000111000" cont="0"/>
+        <request index="9"  response="000000000110" foes="000000000110" cont="0"/>
+        <request index="10" response="000111000110" foes="000111100110" cont="0"/>
+        <request index="11" response="000110010110" foes="000110010110" cont="0"/>
+    </junction>
+    <junction id="LTN_NE_2" type="dead_end" x="226.27" y="231.37" incLanes="" intLanes="" shape="228.60,229.04 223.94,233.70"/>
+    <junction id="LTN_NE_3" type="dead_end" x="231.37" y="226.27" incLanes="ltn_3_out_0 ltn_3_out_1" intLanes="" shape="233.70,223.94 229.04,228.60"/>
+    <junction id="LTN_SW_2" type="dead_end" x="0.00" y="5.09" incLanes="ltn_2_out_0 ltn_2_out_1" intLanes="" shape="-2.33,7.42 2.33,2.76"/>
+    <junction id="LTN_SW_3" type="dead_end" x="5.09" y="0.00" incLanes="" intLanes="" shape="2.76,2.33 7.42,-2.33"/>
+    <junction id="TQB_NW" type="dead_end" x="2.55" y="228.82" incLanes="tqb_nw_out_0" intLanes="" shape="2.55,228.82 4.81,231.08 2.55,228.82"/>
+    <junction id="TQB_SE" type="dead_end" x="228.82" y="2.55" incLanes="tqb_se_out_0" intLanes="" shape="228.82,2.55 226.56,0.29 228.82,2.55"/>
+
+    <connection from="ltn_2_in" to="tqb_nw_out" fromLane="0" toLane="0" via=":J_0_0" tl="J" linkIndex="1" dir="r" state="O"/>
+    <connection from="ltn_2_in" to="ltn_2_out" fromLane="0" toLane="0" via=":J_1_0" tl="J" linkIndex="1" dir="s" state="O"/>
+    <connection from="ltn_2_in" to="ltn_2_out" fromLane="1" toLane="1" via=":J_1_1" tl="J" linkIndex="1" dir="s" state="O"/>
+    <connection from="ltn_3_in" to="tqb_se_out" fromLane="0" toLane="0" via=":J_6_0" tl="J" linkIndex="2" dir="r" state="O"/>
+    <connection from="ltn_3_in" to="ltn_3_out" fromLane="0" toLane="0" via=":J_7_0" tl="J" linkIndex="2" dir="s" state="O"/>
+    <connection from="ltn_3_in" to="ltn_3_out" fromLane="1" toLane="1" via=":J_7_1" tl="J" linkIndex="2" dir="s" state="O"/>
+    <connection from="tqb_nw_in" to="ltn_2_out" fromLane="0" toLane="0" via=":J_9_0" tl="J" linkIndex="0" dir="r" state="o"/>
+    <connection from="tqb_nw_in" to="tqb_se_out" fromLane="0" toLane="0" via=":J_10_0" tl="J" linkIndex="0" dir="s" state="o"/>
+    <connection from="tqb_nw_in" to="ltn_3_out" fromLane="0" toLane="1" via=":J_11_0" tl="J" linkIndex="0" dir="l" state="o"/>
+    <connection from="tqb_se_in" to="ltn_3_out" fromLane="0" toLane="0" via=":J_3_0" tl="J" linkIndex="3" dir="r" state="o"/>
+    <connection from="tqb_se_in" to="tqb_nw_out" fromLane="0" toLane="0" via=":J_4_0" tl="J" linkIndex="3" dir="s" state="o"/>
+    <connection from="tqb_se_in" to="ltn_2_out" fromLane="0" toLane="1" via=":J_5_0" tl="J" linkIndex="3" dir="l" state="o"/>
+
+    <connection from=":J_0" to="tqb_nw_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_1" to="ltn_2_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_1" to="ltn_2_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_3" to="ltn_3_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_4" to="tqb_nw_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_5" to="ltn_2_out" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":J_6" to="tqb_se_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_7" to="ltn_3_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_7" to="ltn_3_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_9" to="ltn_2_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_10" to="tqb_se_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_11" to="ltn_3_out" fromLane="0" toLane="1" dir="l" state="M"/>
+
+</net>

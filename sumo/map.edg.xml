@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="tqb_nw_in" from="TQB_NW" to="J" numLanes="1" width="3.2" speed="11.11" spreadType="right" priority="1" name="Ta Quang Buu" shape="-113.137,113.137 -6.010,6.010" allow="passenger motorcycle bus truck" />
+  <edge id="tqb_nw_out" from="J" to="TQB_NW" numLanes="1" width="3.2" speed="11.11" spreadType="right" priority="1" name="Ta Quang Buu" shape="-6.010,6.010 -113.137,113.137" allow="passenger motorcycle bus truck" />
+  <edge id="tqb_se_in" from="TQB_SE" to="J" numLanes="1" width="3.2" speed="11.11" spreadType="right" priority="1" name="Ta Quang Buu" shape="113.137,-113.137 6.010,-6.010" allow="passenger motorcycle bus truck" />
+  <edge id="tqb_se_out" from="J" to="TQB_SE" numLanes="1" width="3.2" speed="11.11" spreadType="right" priority="1" name="Ta Quang Buu" shape="6.010,-6.010 113.137,-113.137" allow="passenger motorcycle bus truck" />
+  <edge id="ltn_2_in" from="LTN_NE_2" to="J" numLanes="2" width="3.3" speed="13.89" spreadType="center" priority="2" name="Le Thanh Nghi" shape="110.592,115.683 0.636,5.728" allow="passenger motorcycle bus truck" />
+  <edge id="ltn_2_out" from="J" to="LTN_SW_2" numLanes="2" width="3.3" speed="13.89" spreadType="center" priority="2" name="Le Thanh Nghi" shape="-5.728,-0.636 -115.683,-110.592" allow="passenger motorcycle bus truck" />
+  <edge id="ltn_3_in" from="LTN_SW_3" to="J" numLanes="2" width="3.3" speed="13.89" spreadType="center" priority="2" name="Le Thanh Nghi" shape="-110.592,-115.683 -0.636,-5.728" allow="passenger motorcycle bus truck" />
+  <edge id="ltn_3_out" from="J" to="LTN_NE_3" numLanes="2" width="3.3" speed="13.89" spreadType="center" priority="2" name="Le Thanh Nghi" shape="5.728,0.636 115.683,110.592" allow="passenger motorcycle bus truck" />
+</edges>
