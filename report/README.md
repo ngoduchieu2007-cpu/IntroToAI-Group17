@@ -1,0 +1,3 @@
+# report
+
+NÉM FILE REPORT VÀO ĐÂY XONG RỒI XOÁ CÁI README NÀY ĐI!
