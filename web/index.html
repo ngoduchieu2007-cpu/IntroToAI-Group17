@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What dish is this?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>What dish is this?</h1>
+  <p class="lede">Upload a photo of a Vietnamese dish to see what it is.</p>
+
+  <div id="drop" class="drop">
+    <button id="pick" class="button" type="button">Choose a photo</button>
+    <p class="hint">or drop or paste it here</p>
+    <p id="status" class="status" role="status"></p>
+  </div>
+  <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+</main>
+
+<dialog id="result" aria-labelledby="dish-name">
+  <img id="result-photo" alt="Your photo">
+  <div class="result-body">
+    <h2 id="dish-name" lang="vi"></h2>
+    <p id="dish-about"></p>
+    <div class="actions">
+      <button id="again" class="button" type="button" autofocus>Try another photo</button>
+      <button id="close" class="button plain" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

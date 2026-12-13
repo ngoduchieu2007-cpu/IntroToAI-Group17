@@ -1,0 +1,198 @@
+:root {
+  color-scheme: light;
+  --ink: #16191d;
+  --muted: #5d646c;
+  --green: #18803a;
+  --green-hover: #136a30;
+  --green-tint: #edf7ef;
+  --green-tint-strong: #dcf0e1;
+  --green-edge: #8ccf9b;
+  --error: #b42318;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 20px 40px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.lede {
+  margin: 0 0 28px;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 300px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--green-tint);
+  border: 2px dashed var(--green-edge);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.drop.over {
+  background: var(--green-tint-strong);
+  border-style: solid;
+  border-color: var(--green);
+}
+
+.drop[aria-busy="true"] {
+  cursor: progress;
+}
+
+.hint,
+.status {
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.status {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.button {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 22px;
+  color: #fff;
+  background: var(--green);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--green-hover);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button.plain {
+  color: var(--ink);
+  background: transparent;
+}
+
+.button.plain:hover {
+  background: #f0f2f3;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--green-edge);
+  outline-offset: 2px;
+}
+
+dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 16px;
+  overflow: auto;
+}
+
+dialog::backdrop {
+  background: rgba(22, 25, 29, 0.5);
+}
+
+dialog[open] {
+  animation: rise 0.18s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+#result-photo {
+  display: block;
+  width: 100%;
+  max-height: 50vh;
+  object-fit: cover;
+  background: #f0f2f3;
+}
+
+.result-body {
+  padding: 20px 24px 24px;
+}
+
+#dish-name {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+#dish-about {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 40px;
+  }
+
+  .drop {
+    min-height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop {
+    transition: none;
+  }
+
+  dialog[open] {
+    animation: none;
+  }
+}

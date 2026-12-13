@@ -1,0 +1,166 @@
+{
+ "resize": 255,
+ "crop": 224,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "dishes": [
+  {
+   "label": "Banh beo",
+   "name": "Bánh bèo",
+   "about": "Steamed rice cakes in small dishes, topped with dried shrimp and scallion oil."
+  },
+  {
+   "label": "Banh bot loc",
+   "name": "Bánh bột lọc",
+   "about": "Chewy, translucent tapioca dumplings filled with shrimp and pork."
+  },
+  {
+   "label": "Banh can",
+   "name": "Bánh căn",
+   "about": "Small rice-flour cakes cooked in clay molds, eaten with fish sauce and pickles."
+  },
+  {
+   "label": "Banh canh",
+   "name": "Bánh canh",
+   "about": "Thick tapioca or rice noodles in a rich broth, often with crab or pork."
+  },
+  {
+   "label": "Banh chung",
+   "name": "Bánh chưng",
+   "about": "Square sticky rice cake with mung bean and pork, wrapped in dong leaves for Tet."
+  },
+  {
+   "label": "Banh cuon",
+   "name": "Bánh cuốn",
+   "about": "Thin steamed rice sheets rolled around minced pork and wood ear mushroom."
+  },
+  {
+   "label": "Banh duc",
+   "name": "Bánh đúc",
+   "about": "Soft rice or corn flour cake, served plain or with a minced pork topping."
+  },
+  {
+   "label": "Banh gio",
+   "name": "Bánh giò",
+   "about": "Pyramid-shaped rice flour dumpling with pork and mushroom, wrapped in banana leaf."
+  },
+  {
+   "label": "Banh khot",
+   "name": "Bánh khọt",
+   "about": "Bite-sized crispy coconut rice pancakes topped with shrimp."
+  },
+  {
+   "label": "Banh mi",
+   "name": "Bánh mì",
+   "about": "Vietnamese baguette sandwich with pâté, cold cuts, pickles and herbs."
+  },
+  {
+   "label": "Banh pia",
+   "name": "Bánh pía",
+   "about": "Flaky pastry from Soc Trang filled with mung bean, durian and salted egg yolk."
+  },
+  {
+   "label": "Banh tet",
+   "name": "Bánh tét",
+   "about": "Cylindrical sticky rice cake with mung bean and pork, a southern Tet staple."
+  },
+  {
+   "label": "Banh trang nuong",
+   "name": "Bánh tráng nướng",
+   "about": "Rice paper grilled over charcoal with egg, scallion and dried shrimp."
+  },
+  {
+   "label": "Banh xeo",
+   "name": "Bánh xèo",
+   "about": "Crispy turmeric crepe filled with shrimp, pork and bean sprouts."
+  },
+  {
+   "label": "Bun bo Hue",
+   "name": "Bún bò Huế",
+   "about": "Spicy lemongrass beef noodle soup from Hue."
+  },
+  {
+   "label": "Bun dau mam tom",
+   "name": "Bún đậu mắm tôm",
+   "about": "Rice vermicelli with fried tofu, pork and fermented shrimp paste."
+  },
+  {
+   "label": "Bun mam",
+   "name": "Bún mắm",
+   "about": "Vermicelli in a fermented fish broth with seafood and pork."
+  },
+  {
+   "label": "Bun rieu",
+   "name": "Bún riêu",
+   "about": "Vermicelli in a tomato broth with crab paste and tofu."
+  },
+  {
+   "label": "Bun thit nuong",
+   "name": "Bún thịt nướng",
+   "about": "Vermicelli with grilled pork, herbs, peanuts and fish sauce."
+  },
+  {
+   "label": "Ca kho to",
+   "name": "Cá kho tộ",
+   "about": "Fish caramelized and braised in a clay pot."
+  },
+  {
+   "label": "Canh chua",
+   "name": "Canh chua",
+   "about": "Sour soup with tamarind, pineapple, tomato and fish."
+  },
+  {
+   "label": "Cao lau",
+   "name": "Cao lầu",
+   "about": "Hoi An noodles with pork, greens and crispy crackers."
+  },
+  {
+   "label": "Chao long",
+   "name": "Cháo lòng",
+   "about": "Rice porridge with pork offal."
+  },
+  {
+   "label": "Com tam",
+   "name": "Cơm tấm",
+   "about": "Broken rice with grilled pork chop, egg meatloaf and fish sauce."
+  },
+  {
+   "label": "Goi cuon",
+   "name": "Gỏi cuốn",
+   "about": "Fresh rice paper rolls with shrimp, pork, herbs and vermicelli."
+  },
+  {
+   "label": "Hu tieu",
+   "name": "Hủ tiếu",
+   "about": "Clear pork broth noodle soup, a southern favorite."
+  },
+  {
+   "label": "Mi quang",
+   "name": "Mì Quảng",
+   "about": "Turmeric noodles from Quang Nam with a small amount of rich broth."
+  },
+  {
+   "label": "Nem chua",
+   "name": "Nem chua",
+   "about": "Fermented sour pork, usually wrapped in leaves."
+  },
+  {
+   "label": "Pho",
+   "name": "Phở",
+   "about": "Rice noodle soup with beef or chicken in a clear spiced broth."
+  },
+  {
+   "label": "Xoi xeo",
+   "name": "Xôi xéo",
+   "about": "Sticky rice with mung bean paste and fried shallots."
+  }
+ ]
+}
