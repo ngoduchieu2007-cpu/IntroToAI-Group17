@@ -1,3 +1,5 @@
+# Vietnamese Food Recognition
+
 ## Introduction
 
 This project compares four models to recognize Vietnamese dishes from a photo, on the [30VNFoods](https://www.kaggle.com/datasets/quandang/vietnamese-foods) dataset: 25136 photos of 30 dishes, split into 17581 for training, 2515 for validation and 5040 for testing.
