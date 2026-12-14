@@ -23,7 +23,13 @@ The fine-tuned ResNet-50, the most accurate of the four, also powers a small web
 
 ## Tutorial
 
-If you just want to try out the highest-scoring model through the web UI, as this repository already contains trained models, simply run:
+If you just want to try the highest-scoring model without running anything locally, open the live web demo:
+
+HERE!!! -> [live web demo](https://ngoduchieu2007-cpu.github.io/web/) <- (It may take a while to load the model so be patience.)
+
+and upload a photo of a Vietnamese dish.
+
+To run the same web UI locally, this repository already contains trained models, so simply run:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web
@@ -31,7 +37,13 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web
 
 then open http://127.0.0.1:8000.
 
-Otherwise, here are the steps to set up this project, download the dataset, train the models, benchmark the models, and export the best model (the Resnet-50 finetune) for the web UI:
+### Web UI preview
+
+![Upload a dish photo in the web UI](docs/images/web-upload.png)
+
+![Example result: the model recognizes bánh giò](docs/images/web-result-banh-gio.png)
+
+For the full workflow, follow these steps to set up the project, download the dataset, train and benchmark the models, and export the fine-tuned ResNet-50 for the web UI:
 
 ```sh
 # 1. Setup
@@ -82,3 +94,4 @@ Per-dish accuracy and confusion matrices are in `results/benchmark.json`.
 ## Acknowledgements
 
 * [30VNFoods dataset](https://www.kaggle.com/datasets/quandang/vietnamese-foods) by Quan Dang, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) ([paper](https://ieeexplore.ieee.org/abstract/document/9530774), [original project](https://github.com/ds4v/30VNFoods)).
+* [Bánh giò photo](https://commons.wikimedia.org/wiki/File:B%C3%A1nh_gi%C3%B2.jpg) in the web UI preview by Thang Nguyen, licensed under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
