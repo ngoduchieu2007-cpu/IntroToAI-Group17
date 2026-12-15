@@ -1,6 +1,7 @@
 """Train the MLP from scratch, keeping the epoch with the best validation accuracy."""
 
 import datetime as dt
+import os
 import time
 
 import torch
@@ -9,12 +10,17 @@ from torchvision import transforms as T
 
 from vnfood.config import CLASSES, checkpoint_path, device as pick_device
 from vnfood.data import FoodDataset, list_split
-from vnfood.experiments.gpu_input import gpu_validation_loader
-from vnfood.experiments.training import MLPSettings, record_epoch
 
 from .model import IMAGE_SIZE, MEAN, MLP, STD, eval_transform
 
-DEFAULTS = MLPSettings(epochs=40, batch_size=4096, lr=6e-3, weight_decay=1e-4, dropout=0.3)
+EPOCHS = 40
+BATCH_SIZE = 128
+LR = 1e-3
+WEIGHT_DECAY = 1e-4
+LABEL_SMOOTHING = 0.1
+WARMUP = 0.15
+SEED = 0
+WORKERS = min(8, os.cpu_count() or 1)  # data loader processes
 
 
 def log(msg):
@@ -31,37 +37,32 @@ def train_transform():
     ])
 
 
-def make_loaders(dev, settings):
+def make_loaders(dev):
     train_items = list_split("train")
-    opts = {"num_workers": settings.workers, "pin_memory": dev.type == "cuda", "persistent_workers": settings.workers > 0}
+    val_items = list_split("val")
+    opts = {"num_workers": WORKERS, "pin_memory": dev.type == "cuda", "persistent_workers": WORKERS > 0}
     train_set = FoodDataset(train_items, train_transform(), IMAGE_SIZE * 2)
-    if settings.gpu_cache and settings.workers > 0:
-        opts["prefetch_factor"] = 1
+    val_set = FoodDataset(val_items, eval_transform(), IMAGE_SIZE * 2)
     train_dl = torch.utils.data.DataLoader(
-        train_set, batch_size=settings.batch_size, shuffle=True, drop_last=len(train_set) > settings.batch_size, **opts
+        train_set, batch_size=BATCH_SIZE, shuffle=True, drop_last=len(train_set) > BATCH_SIZE, **opts
     )
-    if settings.gpu_cache:
-        val_dl = gpu_validation_loader("mlp", dev, settings, MEAN, STD)
-    else:
-        val_items = list_split("val")
-        val_set = FoodDataset(val_items, eval_transform(), IMAGE_SIZE * 2)
-        val_dl = torch.utils.data.DataLoader(val_set, batch_size=settings.batch_size * 2, **opts)
+    val_dl = torch.utils.data.DataLoader(val_set, batch_size=BATCH_SIZE * 2, **opts)
     return train_dl, val_dl
 
 
-def evaluate(model, loader, dev, amp, amp_dtype):
+def evaluate(model, loader, dev, amp):
     model.eval()
     loss_sum, top1, top5, total = 0.0, 0, 0, 0
-    with torch.inference_mode(), torch.autocast(dev.type, dtype=amp_dtype, enabled=amp):
+    with torch.inference_mode(), torch.autocast(dev.type, dtype=torch.float16, enabled=amp):
         for x, y in loader:
             x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
             logits = model(x)
-            loss_sum += nn.functional.cross_entropy(logits.float(), y, reduction="sum").double()
+            loss_sum += nn.functional.cross_entropy(logits.float(), y, reduction="sum").item()
             best5 = logits.topk(5, dim=1).indices
-            top1 += (best5[:, 0] == y).sum()
-            top5 += (best5 == y[:, None]).any(dim=1).sum()
+            top1 += (best5[:, 0] == y).sum().item()
+            top5 += (best5 == y[:, None]).any(dim=1).sum().item()
             total += y.numel()
-    return {"loss": float(loss_sum) / total, "acc": int(top1) / total, "top5": int(top5) / total}
+    return {"loss": loss_sum / total, "acc": top1 / total, "top5": top5 / total}
 
 
 def save(path, model, epoch, val, history, train_images):
@@ -72,7 +73,6 @@ def save(path, model, epoch, val, history, train_images):
             "state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
             "classes": CLASSES,
             "image_size": IMAGE_SIZE,
-            "hidden": model.hidden,
             "epoch": epoch,
             "val_acc": val["acc"],
             "val_top5": val["top5"],
@@ -84,30 +84,29 @@ def save(path, model, epoch, val, history, train_images):
     )
 
 
-def train(settings=DEFAULTS, run_dir=None):
+def train():
     dev = pick_device()
     amp = dev.type == "cuda"
-    amp_dtype = getattr(torch, settings.amp_dtype)
-    torch.manual_seed(settings.seed)
-    model = MLP(len(CLASSES), dropout=settings.dropout, hidden=settings.hidden).to(dev)
-    train_dl, val_dl = make_loaders(dev, settings)
+    torch.manual_seed(SEED)
+    train_dl, val_dl = make_loaders(dev)
     log(f"mlp: {len(train_dl.dataset)} train / {len(val_dl.dataset)} val images on {dev}" + (" (amp)" if amp else ""))
-    optimizer = torch.optim.AdamW(model.parameters(), lr=settings.lr, weight_decay=settings.weight_decay,
-                                  fused=amp and settings.fused_adamw)
-    schedule = torch.optim.lr_scheduler.OneCycleLR(
-        optimizer, max_lr=settings.lr, total_steps=settings.epochs * len(train_dl), pct_start=settings.warmup
-    )
-    scaler = torch.amp.GradScaler(dev.type, enabled=amp and amp_dtype == torch.float16)
-    criterion = nn.CrossEntropyLoss(label_smoothing=settings.label_smoothing)
 
-    out = (run_dir / "mlp.pt" if run_dir is not None else checkpoint_path("mlp"))
+    model = MLP(len(CLASSES)).to(dev)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+    schedule = torch.optim.lr_scheduler.OneCycleLR(
+        optimizer, max_lr=LR, total_steps=EPOCHS * len(train_dl), pct_start=WARMUP
+    )
+    scaler = torch.amp.GradScaler(dev.type, enabled=amp)
+    criterion = nn.CrossEntropyLoss(label_smoothing=LABEL_SMOOTHING)
+
+    out = checkpoint_path("mlp")
     best_acc, history = -1.0, []
-    for epoch in range(1, settings.epochs + 1):
+    for epoch in range(1, EPOCHS + 1):
         model.train()
         t0, seen, loss_sum, correct = time.time(), 0, 0.0, 0
         for x, y in train_dl:
             x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
-            with torch.autocast(dev.type, dtype=amp_dtype, enabled=amp):
+            with torch.autocast(dev.type, dtype=torch.float16, enabled=amp):
                 logits = model(x)
                 loss = criterion(logits, y)
             optimizer.zero_grad(set_to_none=True)
@@ -116,24 +115,23 @@ def train(settings=DEFAULTS, run_dir=None):
             scaler.update()
             schedule.step()
             seen += y.numel()
-            loss_sum += loss.detach().float() * y.numel()
-            correct += (logits.argmax(1) == y).sum()
+            loss_sum += loss.item() * y.numel()
+            correct += (logits.argmax(1) == y).sum().item()
 
-        val = evaluate(model, val_dl, dev, amp, amp_dtype)
+        val = evaluate(model, val_dl, dev, amp)
         row = {
             "epoch": epoch,
-            "train_loss": float(loss_sum) / seen,
-            "train_acc": int(correct) / seen,
+            "train_loss": loss_sum / seen,
+            "train_acc": correct / seen,
             "val_loss": val["loss"],
             "val_acc": val["acc"],
             "val_top5": val["top5"],
             "seconds": time.time() - t0,
         }
         history.append(row)
-        record_epoch(run_dir, row)
         improved = val["acc"] > best_acc
         log(
-            f"epoch {epoch}/{settings.epochs}  loss {row['train_loss']:.3f}  train {row['train_acc']:.3f}  "
+            f"epoch {epoch}/{EPOCHS}  loss {row['train_loss']:.3f}  train {row['train_acc']:.3f}  "
             f"val {val['acc']:.3f}  top5 {val['top5']:.3f}  {row['seconds']:.0f}s" + ("  *" if improved else "")
         )
         if improved:
@@ -141,8 +139,7 @@ def train(settings=DEFAULTS, run_dir=None):
             save(out, model, epoch, val, history, len(train_dl.dataset))
 
     log(f"mlp: best val acc {best_acc:.4f}, saved {out}")
-    return {"model": "mlp", "val_acc": best_acc, "batch_size": train_dl.batch_size,
-            "update_steps_per_epoch": len(train_dl)}
+    return {"model": "mlp", "val_acc": best_acc}
 
 
 if __name__ == "__main__":

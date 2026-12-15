@@ -37,8 +37,7 @@ def export(model, out_dir):
         model.eval(), (example,), dynamo=True, input_names=["image"], output_names=["logits"], verbose=False
     )
     program.save(out_dir / "resnet50.onnx")
-    (out_dir / "resnet50.json").write_text(json.dumps(page_settings(), ensure_ascii=False, indent=1) + "\n",
-                                           encoding="utf-8", newline="\n")
+    (out_dir / "resnet50.json").write_text(json.dumps(page_settings(), ensure_ascii=False, indent=1) + "\n")
     return out_dir / "resnet50.onnx"
 
 

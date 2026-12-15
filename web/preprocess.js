@@ -1,7 +1,14 @@
+// Photo to network input, the same steps as eval_transform in models/resnet50/model.py:
+// resize the short side to 255 px with PIL's bilinear filter, crop the center 224x224,
+// scale to 0..1 and normalize with the ImageNet mean and std.
+//
+// The resize repeats PIL's fixed-point arithmetic, and the browser's color management is turned off
+// because PIL does not apply color profiles.
 
-const BITS = 22;
+const BITS = 22; // PIL's PRECISION_BITS for 8-bit images
 const ONE = 2 ** BITS;
 
+// For each output pixel: the first input pixel it reads and the fixed-point weights of the triangle filter.
 function coefficients(inSize, outSize) {
   const scale = inSize / outSize;
   const support = Math.max(scale, 1);
@@ -29,12 +36,15 @@ function clip8(v) {
   return Math.floor(v / ONE);
 }
 
+// Python's round() rounds halves to the even neighbor; torchvision's CenterCrop uses it.
 function roundHalfEven(v) {
   const f = Math.floor(v);
   const d = v - f;
   return d > 0.5 || (d === 0.5 && f % 2 !== 0) ? f + 1 : f;
 }
 
+// Resize rgba (width x height) to resizedW x resizedH, keeping only the crop x crop window at left, top.
+// Horizontal pass first, then vertical, each rounded to 8 bits, as PIL does.
 function resizeCrop(rgba, width, height, resizedW, resizedH, left, top, crop) {
   const cols = coefficients(width, resizedW).slice(left, left + crop);
   const rows = coefficients(height, resizedH).slice(top, top + crop);
@@ -80,6 +90,7 @@ function resizeCrop(rgba, width, height, resizedW, resizedH, left, top, crop) {
   return out;
 }
 
+// Decode the photo at full size, upright (EXIF orientation applied), without color conversion.
 async function decode(file) {
   const bitmap = await createImageBitmap(file, {
     imageOrientation: "from-image",
@@ -93,6 +104,7 @@ async function decode(file) {
   return { rgba: ctx.getImageData(0, 0, width, height).data, width, height };
 }
 
+// Returns a Float32Array of shape [3, crop, crop] in channel order R, G, B.
 export async function toInput(file, { resize, crop, mean, std }) {
   const { rgba, width, height } = await decode(file);
   const [resizedW, resizedH] = width <= height

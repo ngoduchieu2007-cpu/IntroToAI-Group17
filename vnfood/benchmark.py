@@ -10,19 +10,16 @@ import platform
 import statistics
 import time
 from importlib import import_module
-from pathlib import Path
 
 import numpy as np
 
-from .config import CLASSES, DATA_DIR, MODEL_TITLES, MODELS, RESULTS_DIR, checkpoint_path, device as pick_device
+from .config import CLASSES, MODEL_TITLES, MODELS, RESULTS_DIR, checkpoint_path, device as pick_device
 from .data import list_split, load_image
 
 
-def load_predictor(key, dev, run_dir=None):
+def load_predictor(key, dev):
     """models/<key>/predict.py's Predictor for the saved checkpoint, or None if it has not been trained."""
     path = checkpoint_path(key)
-    if run_dir is not None:
-        path = run_dir / path.name
     if not path.exists():
         return None
     return import_module(f"models.{key}.predict").Predictor(path, dev)
@@ -78,15 +75,14 @@ def markdown_table(report):
         m = report["models"].get(key)
         if not m:
             continue
-        latency = f"{m['latency_ms']:.1f}" if m["latency_ms"] is not None else "—"
         rows.append(
             f"| {MODEL_TITLES[key]} | {m['top1']:.4f} | {m['top5']:.4f} | {m['f1']:.4f} | "
-            f"{latency} | {m['params']:,} | {m['size_mb']:.1f} |"
+            f"{m['latency_ms']:.1f} | {m['params']:,} | {m['size_mb']:.1f} |"
         )
     return head + "\n".join(rows) + "\n"
 
 
-def main(argv=None):
+def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", choices=MODELS, default=MODELS)
     ap.add_argument("--data")
@@ -94,24 +90,11 @@ def main(argv=None):
     ap.add_argument("--limit-per-class", type=int)
     ap.add_argument("--device")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--run-dir", type=Path, help="Evaluate this experiment's checkpoint and save per-image outputs")
-    ap.add_argument("--gpu-cache", type=Path, help="Read a prepared image cache for resident CUDA evaluation")
-    args = ap.parse_args(argv)
-    out = RESULTS_DIR
-    if args.run_dir:
-        config = json.loads((args.run_dir / "config.json").read_text())
-        args.models = [config["model"]]
-        out = args.run_dir / args.split
-        out.mkdir(parents=True, exist_ok=True)
+    args = ap.parse_args()
 
     dev = pick_device(args.device)
-    if args.gpu_cache and (dev.type != "cuda" or len(args.models) != 1
-                           or args.models[0] == "classical" or args.limit_per_class is not None):
-        ap.error("--gpu-cache requires one neural model on CUDA and the full split")
     items = list_split(args.split, args.data, args.limit_per_class)
     paths = [p for p, _ in items]
-    root = Path(args.data or DATA_DIR)
-    relative_paths = [p.relative_to(root).as_posix() for p in paths]
     y_true = np.array([y for _, y in items])
     print(f"{len(items)} {args.split} images, device {dev}")
 
@@ -125,49 +108,34 @@ def main(argv=None):
         "models": {},
     }
     for key in args.models:
-        pred = load_predictor(key, dev, args.run_dir)
+        pred = load_predictor(key, dev)
         if pred is None:
             print(f"{key}: no checkpoint, skipped")
             continue
         t0 = time.time()
-        if args.gpu_cache:
-            from .experiments.gpu_input import evaluate_resident
-
-            cached_paths, cached_labels, probs = evaluate_resident(key, pred, args.gpu_cache, args.split, dev)
-            if cached_paths != relative_paths or not np.array_equal(cached_labels, y_true):
-                raise ValueError("Cached labels or paths do not match the requested dataset split")
-        else:
-            probs = pred.probs_for_paths(paths, workers=args.workers)
+        probs = pred.probs_for_paths(paths, workers=args.workers)
         result = score(y_true, probs)
-        if args.run_dir:
-            np.savez_compressed(out / "predictions.npz",
-                                paths=relative_paths,
-                                classes=CLASSES, y_true=y_true, y_pred=probs.argmax(1), probabilities=probs)
-        eval_seconds = round(time.time() - t0, 1)
-        latency = None if args.gpu_cache else round(latency_ms(pred, paths[:: max(1, len(paths) // 60)]), 2)
         result.update(
             title=MODEL_TITLES[key],
-            eval_seconds=eval_seconds,
-            latency_ms=latency,
+            eval_seconds=round(time.time() - t0, 1),
+            latency_ms=round(latency_ms(pred, paths[:: max(1, len(paths) // 60)]), 2),
             params=pred.param_count(),
             size_mb=round(pred.path.stat().st_size / 1e6, 2),
             train_images=pred.meta.get("train_images"),
             val_acc=pred.meta.get("val_acc"),
         )
         report["models"][key] = result
-        print(f"{key}: top1 {result['top1']:.4f}  top5 {result['top5']:.4f}  f1 {result['f1']:.4f}"
-              + (f"  {latency:.1f} ms" if latency is not None else "  cached CUDA inputs"))
+        print(f"{key}: top1 {result['top1']:.4f}  top5 {result['top5']:.4f}  f1 {result['f1']:.4f}  {result['latency_ms']:.1f} ms")
 
     if not report["models"]:
         raise SystemExit("no trained models found in checkpoints/")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "benchmark.json").write_text(json.dumps(report, indent=1))
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    (RESULTS_DIR / "benchmark.json").write_text(json.dumps(report, indent=1))
     table = markdown_table(report)
     note = f"{report['images']} {args.split} images, {report['hardware']} ({report['device']}), {report['created']}\n\n"
-    (out / "benchmark.md").write_text(note + table)
+    (RESULTS_DIR / "benchmark.md").write_text(note + table)
     print()
     print(table)
-    return report
 
 
 if __name__ == "__main__":

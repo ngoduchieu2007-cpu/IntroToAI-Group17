@@ -5,35 +5,31 @@ import numpy as np
 
 from vnfood.config import CLASSES
 
-from .features import ALL_FEATURES, IMAGE_SIZE, batch_features, extract_features, select_features
+from .features import IMAGE_SIZE, batch_features, extract_features
 from .model import fitted_svm
 
 
 class Predictor:
     def __init__(self, path, device=None):
+        # device is accepted for the same interface as the other models; scikit-learn runs on the CPU.
         bundle = joblib.load(path)
         self.pipeline = bundle["pipeline"]
         self.meta = bundle["meta"]
-        self.features = self.meta.get("features", ALL_FEATURES)
         self.columns = list(self.pipeline.classes_)
         self.size_hint = IMAGE_SIZE * 2
         self.path = path
 
     def _all_classes(self, probs):
+        # predict_proba has one column per class seen in training; place them among all 30.
         out = np.zeros((probs.shape[0], len(CLASSES)), dtype=np.float32)
         out[:, self.columns] = probs
         return out
 
     def probs(self, img):
-        features = select_features(extract_features(img)[None], self.features)
-        return self._all_classes(self.pipeline.predict_proba(features))[0]
+        return self._all_classes(self.pipeline.predict_proba(extract_features(img)[None]))[0]
 
-    def probs_for_paths(self, paths, workers=-1, **_):
-        return self.probs_for_features(batch_features(paths, n_jobs=workers or 1))
-
-    def probs_for_features(self, features):
-        features = select_features(features, self.features)
-        return self._all_classes(self.pipeline.predict_proba(features))
+    def probs_for_paths(self, paths, **_):
+        return self._all_classes(self.pipeline.predict_proba(batch_features(paths)))
 
     def param_count(self):
         """Numbers stored by the model: support vectors, their weights and the PCA matrix."""

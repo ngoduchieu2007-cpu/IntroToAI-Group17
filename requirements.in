@@ -2,8 +2,6 @@ torch
 torchvision
 numpy
 pillow
-scikit-learn==1.7.2
-joblib
-threadpoolctl
+scikit-learn
 onnx
 onnxscript

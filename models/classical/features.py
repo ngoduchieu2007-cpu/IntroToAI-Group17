@@ -7,30 +7,11 @@ from PIL import Image
 
 from vnfood.data import load_image
 
-IMAGE_SIZE = 128
-HSV_BINS = (8, 4, 4)
-HOG_CELL = 16
-HOG_BINS = 9
-LBP_GRID = 2
-FEATURE_DIMENSIONS = {
-    "HSV": int(np.prod(HSV_BINS)),
-    "HOG": (IMAGE_SIZE // HOG_CELL - 1) ** 2 * 4 * HOG_BINS,
-    "LBP": LBP_GRID ** 2 * 59,
-}
-ALL_FEATURES = tuple(FEATURE_DIMENSIONS)
-
-
-def select_features(matrix, groups):
-    """Select named groups in the order used by the feature extractor."""
-    if tuple(groups) == ALL_FEATURES:
-        return matrix
-    start = 0
-    columns = []
-    for name, width in FEATURE_DIMENSIONS.items():
-        if name in groups:
-            columns.append(matrix[..., start : start + width])
-        start += width
-    return np.concatenate(columns, axis=-1)
+IMAGE_SIZE = 128  # every photo is center-cropped to a square and resized to this
+HSV_BINS = (8, 4, 4)  # hue, saturation, value
+HOG_CELL = 16  # cell side in pixels, so a 128 px image has 8 x 8 cells
+HOG_BINS = 9  # edge directions from 0 to 180 degrees, 20 degrees per bin
+LBP_GRID = 2  # LBP histograms are taken separately for each region of a 2 x 2 grid
 
 
 def _square(img, size):
@@ -45,6 +26,7 @@ def hsv_histogram(img):
     hsv = np.asarray(img.convert("HSV"), dtype=np.float32) / 256.0
     hist, _ = np.histogramdd(hsv.reshape(-1, 3), bins=HSV_BINS, range=((0, 1),) * 3)
     hist = hist.ravel()
+    # Hellinger normalization
     return np.sqrt(hist / hist.sum())
 
 
@@ -61,6 +43,7 @@ def hog(gray, cell=HOG_CELL, bins=HOG_BINS):
     ch, cw = h // cell, w // cell
     mag, ang = mag[: ch * cell, : cw * cell], ang[: ch * cell, : cw * cell]
 
+    # each vote is split between the two nearest orientation bins
     pos = ang / (180.0 / bins) - 0.5
     lo = np.floor(pos).astype(np.int64)
     frac = pos - lo
@@ -70,6 +53,7 @@ def hog(gray, cell=HOG_CELL, bins=HOG_BINS):
     hist += np.bincount((cell_idx * bins + (lo + 1) % bins).ravel(), (mag * frac).ravel(), size)
     hist = hist.reshape(ch, cw, bins)
 
+    # overlapping 2x2-cell blocks, L2-Hys normalization
     blocks = np.concatenate(
         [hist[i : ch - 1 + i, j : cw - 1 + j] for i in (0, 1) for j in (0, 1)], axis=-1
     )

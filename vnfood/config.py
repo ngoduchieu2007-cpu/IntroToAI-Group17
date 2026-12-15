@@ -8,6 +8,7 @@ RESULTS_DIR = ROOT / "results"
 
 SPLITS = {"train": "Train", "val": "Validate", "test": "Test"}
 
+# Folder names as they appear in the Kaggle archive, in label order.
 CLASSES = [
     "Banh beo", "Banh bot loc", "Banh can", "Banh canh", "Banh chung",
     "Banh cuon", "Banh duc", "Banh gio", "Banh khot", "Banh mi",
