@@ -1,4 +1,6 @@
-"""Train the classical model: extract features, fit the SVM pipeline, check it on the validation split."""
+"""Train the classical model with the setting selected by vnfood.experiments.sweep: HSV and LBP descriptors,
+PCA to 128 dimensions and a calibrated RBF SVM with C = 100. Checks it on the validation split.
+"""
 
 import datetime as dt
 import time
@@ -9,10 +11,12 @@ import numpy as np
 from vnfood.config import CLASSES, checkpoint_path
 from vnfood.data import list_split
 
-from .features import IMAGE_SIZE, batch_features
-from .model import build_classifier
+from .features import IMAGE_SIZE, batch_features, select_features
+from .model import fit_classifier
 
-WORKERS = -1  # processes for feature extraction; -1 means every CPU core
+WORKERS = -1
+FEATURES = ("HSV", "LBP")
+SEED = 0
 
 
 def log(msg):
@@ -25,21 +29,21 @@ def train():
 
     log(f"classical: extracting features for {len(train_items)} train / {len(val_items)} val images")
     t0 = time.time()
-    x_train = batch_features([p for p, _ in train_items], n_jobs=WORKERS)
-    x_val = batch_features([p for p, _ in val_items], n_jobs=WORKERS)
+    x_train = select_features(batch_features([p for p, _ in train_items], n_jobs=WORKERS), FEATURES)
+    x_val = select_features(batch_features([p for p, _ in val_items], n_jobs=WORKERS), FEATURES)
     y_train = np.array([y for _, y in train_items])
     y_val = np.array([y for _, y in val_items])
     log(f"features {x_train.shape[1]}-d in {time.time() - t0:.0f}s, fitting SVM")
 
-    clf = build_classifier(len(x_train))
     t0 = time.time()
-    clf.fit(x_train, y_train)
+    clf = fit_classifier(x_train, y_train, seed=SEED)
     val_acc = float((clf.predict(x_val) == y_val).mean())
     log(f"fit in {time.time() - t0:.0f}s, val acc {val_acc:.4f}")
 
     meta = {
         "model": "classical",
         "classes": CLASSES,
+        "features": list(FEATURES),
         "image_size": IMAGE_SIZE,
         "val_acc": val_acc,
         "train_images": len(train_items),

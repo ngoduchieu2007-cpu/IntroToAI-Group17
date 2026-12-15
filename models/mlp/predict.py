@@ -14,7 +14,7 @@ class Predictor:
         ckpt = torch.load(path, map_location="cpu", weights_only=True)
         self.meta = {k: v for k, v in ckpt.items() if k != "state_dict"}
         self.device = torch.device(device)
-        self.model = MLP(len(CLASSES))
+        self.model = MLP(len(CLASSES), hidden=ckpt.get("hidden", (1024, 512)))
         self.model.load_state_dict(ckpt["state_dict"])
         self.model.eval().to(self.device)
         self.transform = eval_transform()

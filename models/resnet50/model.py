@@ -4,8 +4,7 @@ from torch import nn
 from torchvision import transforms as T
 from torchvision.models import ResNet50_Weights, resnet50
 
-IMAGE_SIZE = 224  # the standard ImageNet input size for ResNet-50
-# ImageNet's per-channel mean and std. The pretrained weights expect inputs normalized exactly this way.
+IMAGE_SIZE = 224
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
 
@@ -24,8 +23,8 @@ def build_model(num_classes, pretrained=True, dropout=0.2):
 def eval_transform():
     """web/preprocess.js repeats these steps in the browser for the web page."""
     return T.Compose([
-        T.Resize(int(IMAGE_SIZE * 1.14)),  # short side to 255 px (about the usual 256 -> 224 ratio)
+        T.Resize(int(IMAGE_SIZE * 1.14)),
         T.CenterCrop(IMAGE_SIZE),
-        T.ToTensor(),  # pixels to floats in [0, 1], shape 3 x 224 x 224
+        T.ToTensor(),
         T.Normalize(MEAN, STD),
     ])

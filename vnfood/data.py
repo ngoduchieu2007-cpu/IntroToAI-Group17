@@ -29,7 +29,6 @@ def list_split(split, root=None, limit_per_class=None):
 def load_image(path_or_file, size_hint=None):
     img = Image.open(path_or_file)
     if size_hint and img.format == "JPEG":
-        # Let libjpeg decode at a reduced scale; much faster on large photos.
         img.draft("RGB", (size_hint, size_hint))
     img = ImageOps.exif_transpose(img)
     return img.convert("RGB")

@@ -11,7 +11,7 @@ STD = (0.229, 0.224, 0.225)
 def conv_block(cin, cout):
     """Two 3x3 convolutions, each followed by BatchNorm and ReLU. Keeps the height and width."""
     return nn.Sequential(
-        nn.Conv2d(cin, cout, 3, padding=1, bias=False),  # no bias: BatchNorm right after adds its own
+        nn.Conv2d(cin, cout, 3, padding=1, bias=False),
         nn.BatchNorm2d(cout),
         nn.ReLU(inplace=True),
         nn.Conv2d(cout, cout, 3, padding=1, bias=False),
@@ -43,8 +43,8 @@ class SmallCNN(nn.Module):
 
 def eval_transform():
     return T.Compose([
-        T.Resize(int(IMAGE_SIZE * 1.14)),  # short side to 145 px (the usual 256 -> 224 ratio)
+        T.Resize(int(IMAGE_SIZE * 1.14)),
         T.CenterCrop(IMAGE_SIZE),
-        T.ToTensor(),  # pixels to floats in [0, 1], shape 3 x 128 x 128
+        T.ToTensor(),
         T.Normalize(MEAN, STD),
     ])

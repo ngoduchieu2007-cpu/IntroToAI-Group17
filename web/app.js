@@ -29,7 +29,6 @@ function setBusy(on) {
   else drop.removeAttribute("aria-busy");
 }
 
-// Downloads the model once; the browser keeps it in its cache for later visits.
 async function fetchWithProgress(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);

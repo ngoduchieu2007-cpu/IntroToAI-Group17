@@ -6,7 +6,7 @@ This project compares four models to recognize Vietnamese dishes from a photo, o
 
 | Approach | Folder | Input | Model |
 |---|---|---|---|
-| Classical CV | `models/classical/` | 128x128 | HSV color histogram, HOG and LBP features, then PCA and an RBF SVM |
+| Classical CV | `models/classical/` | 128x128 | HSV color histogram and LBP features, then PCA and an RBF SVM |
 | MLP | `models/mlp/` | 64x64 | Fully connected network on raw pixels |
 | CNN | `models/cnn/` | 128x128 | Five convolutional blocks, trained from scratch |
 | ResNet-50 | `models/resnet50/` | 224x224 | ResNet-50 pretrained on ImageNet, fine-tuned on the dataset |
@@ -45,10 +45,10 @@ then open http://127.0.0.1:8000.
 
 ![Example result: the model recognizes bánh giò](docs/images/web-result-banh-gio.png)
 
-For the full workflow, follow these steps to set up the project, download the dataset, train and benchmark the models, and export the fine-tuned ResNet-50 for the web UI:
+Follow these steps to set up the project, download the dataset, train and benchmark the models, and export the fine-tuned ResNet-50 for the web UI.
 
 ```sh
-# 1. Setup
+# 1. Setup (Python 3.12 or 3.13)
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.lock
@@ -58,40 +58,44 @@ curl -L -o 30vnfoods.zip https://www.kaggle.com/api/v1/datasets/download/quandan
 python -m zipfile -e 30vnfoods.zip data/
 mv data/Images data/30VNFoods
 
-# 3. Train the models (settings are the constants at the top of each train.py)
-python -m models.classical.train
-python -m models.mlp.train
-python -m models.cnn.train
-python -m models.resnet50.train
+# 3. Train the models with seeds 3 to 7
+python -m vnfood.experiments.run --study-id phase3-online
 
-# 4. Benchmark on the test split
-python -m vnfood.benchmark                         # writes results/benchmark.json and results/benchmark.md
-python -m vnfood.benchmark --models cnn resnet50   # only some models
+# 4. Benchmark the checkpoints on the test split
+python -m vnfood.benchmark
 
 # 5. Web page
-python -m vnfood.export_web                        # only after retraining ResNet-50
+python -m vnfood.export_web
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 # then open http://127.0.0.1:8000
 ```
 
+At each epoch, the training loader samples a new crop, horizontal flip, brightness, contrast, saturation and hue for each image. The experiment caches validation and test images in `runs/cache/` and saves its summary in `runs/phase3-online/report/test_summary.md`. Add `--gpus 0 1 2 3` to distribute the neural runs across four GPUs.
+
+To train one model at a time, run `python -m models.cnn.train` or the corresponding module under `models/`. The individual trainers write their checkpoints in `checkpoints/`. For a smaller ResNet-50 batch, run `python -m vnfood.experiments.train resnet50 --run-dir runs/my-run --batch-size 64`.
+
+The optional validation search is available through `python -m vnfood.experiments.sweep`. The latency and duplicate-image reports use `python -m vnfood.analysis.latency` and `python -m vnfood.analysis.duplicates`.
+
 ## Results
 
-On the test split (5040 photos), measured on an NVIDIA GeForce RTX 5070 Laptop GPU:
+On the test split (5,040 photos), the table reports the mean and sample standard deviation over seeds 3 to 7 from the recorded H100 experiment.
 
-| Model | Top-1 | Top-5 | Macro F1 | Latency (ms) | Parameters | Size (MB) |
+| Model | Top-1 | Top-5 | Macro F1 | Parameters | Size (MB) | Training time |
 |---|---:|---:|---:|---:|---:|---:|
-| Classical CV | 26.9% | 64.2% | 21.2% | 22.8 | 5.5 M | 46.0 |
-| MLP | 25.2% | 58.7% | 22.2% | 5.8 | 13.1 M | 52.5 |
-| CNN | 81.0% | 94.9% | 81.0% | 5.3 | 4.7 M | 18.9 |
-| ResNet-50 | 89.7% | 98.1% | 89.7% | 11.9 | 23.6 M | 94.6 |
+| Classical CV | 35.58 ± 0.08% | 72.46 ± 0.03% | 30.66 ± 0.12% | 2.7 M | 25.8 | 65 s |
+| MLP | 22.65 ± 0.22% | 54.35 ± 0.35% | 20.52 ± 0.19% | 13.1 M | 52.5 | 5 s |
+| CNN | 77.67 ± 0.23% | 93.80 ± 0.16% | 77.53 ± 0.28% | 4.7 M | 19.0 | 70 s |
+| ResNet-50 | 88.78 ± 0.40% | 97.90 ± 0.07% | 88.87 ± 0.36% | 23.6 M | 94.6 | 95 s |
 
 * Top-1: the model's first guess is the correct dish.
 * Top-5: the correct dish is among its five most likely guesses.
 * Macro F1: the F1 score of each dish, averaged so that every dish counts equally.
-* Latency: median time for one photo, from the file on disk to the prediction. The classical model runs on the CPU.
 * Parameters of the classical model: the numbers it stores, that is the support vectors, their weights and the PCA matrix.
+* Training time: the mean time of one run. The classical model trains on the CPU.
 
-Per-dish accuracy and confusion matrices are in `results/benchmark.json`.
+The settings come from [`vnfood/experiments/study.py`](vnfood/experiments/study.py) and [`models/classical/study.py`](models/classical/study.py). The neural batch sizes are 4096 for MLP, 512 for CNN and 256 for ResNet-50. Classical CV uses HSV and LBP features, PCA with 128 components and an RBF SVM with `C=100`, and its calibration folds are shuffled per seed.
+
+The checkpoints in `checkpoints/` are the seed with the highest validation Top-1 for each model: seed 7 for Classical CV, 6 for MLP, 6 for CNN and 7 for ResNet-50. The Classical CV checkpoint needs scikit-learn 1.7.2, which `requirements.lock` pins.
 
 ## Acknowledgements
 
